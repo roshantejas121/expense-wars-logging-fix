@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import './App.css'
+import { API_URL } from './config'
 
 function App() {
   const [expenses, setExpenses] = useState([])
@@ -12,8 +13,6 @@ function App() {
   const [amount, setAmount] = useState("")
   const [payerId, setPayerId] = useState("")
   const [newName, setNewName] = useState("")
-
-  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000"
 
   const fetchData = async () => {
     try {

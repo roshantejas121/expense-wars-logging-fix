@@ -1,41 +1,39 @@
-# 🏠 Roommate Expense Wars (Full Stack Starter)
+# Roommate Expense Wars
 
-Welcome to the Roommate Expense Wars full-stack project. This repo is divided into a frontend and a backend, both of which are intentionally suboptimal.
+Roommate Expense Wars is a small full-stack expense tracker. The client is a Vite/React application, and the server is an Express/Prisma API.
 
-## 📂 Project Structure
+## Project structure
 
-*   **/server**: Express + Prisma backend (Hardcoded secrets, messy logging, no validation).
-*   **/client**: React (Vite) frontend (Hardcoded URLs, no error handling, basic styles).
+- `server/`: Express + Prisma backend with structured JSON logging and fail-fast configuration validation.
+- `client/`: React/Vite frontend configured through `VITE_API_URL`.
+- `Changes.md`: Investigation notes, implementation details, and verification evidence.
 
-## 🎯 Your Mission
+## Backend setup
 
-Your task is to transform this into a production-ready application. You must:
-1.  **Backend**: Fix logging, env variables, and startup validation.
-2.  **Frontend**: Implement environment variables, proper state management, and a professional UI.
-
-## 🛠 Setup Instructions
-
-### 1. Backend Setup
-<pre>
+```bash
 cd server
+cp .env.example .env
+# Set DATABASE_URL to a reachable PostgreSQL database.
 npm install
-edit prisma/schema.prisma (DATABASE_URL)
+npm run prisma:generate
 npm run prisma:migrate
 npm run dev
-</pre>
+```
 
-### 2. Frontend Setup
-<pre>
+The backend requires `DATABASE_URL` and `PORT`. It exits before listening if either variable is missing or if `PORT` is outside the valid TCP range. Runtime logs are JSON objects with timestamps, levels, event names, request IDs, and relevant context.
+
+## Frontend setup
+
+```bash
 cd client
+cp .env.example .env
+# Set VITE_API_URL to the running Express API, for example http://localhost:3000.
 npm install
 npm run dev
-</pre>
+```
 
-## 🚨 Known Issues
+The client does not embed a production API URL. It reads `VITE_API_URL` through `client/src/config.js` and reports a clear configuration error when the variable is absent.
 
-*   **Communication**: The frontend uses a hardcoded `http://localhost:3000`. If you change the server port, everything breaks.
-*   **UX**: There are no loading indicators. If the server is slow, the user sees nothing.
-*   **Aesthetics**: The design is "intern-level" - basic, unaligned, and uninspiring.
-*   **Secrets**: Database URLs and Ports are scattered throughout the code instead of in `.env` files.
+## Verification
 
-Good luck!
+From the project root, the frontend can be checked with `npm run build --prefix client`, and the backend Prisma client can be regenerated with `DATABASE_URL=... npm run prisma:generate --prefix server`. See `Changes.md` for the complete verification record and the limitations of running database smoke tests without a local PostgreSQL instance.
